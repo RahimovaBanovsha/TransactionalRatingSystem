@@ -1,0 +1,274 @@
+USE [master]
+GO
+/****** Object:  Database [Blog]    Script Date: 03.08.2025 22:44:23 ******/
+CREATE DATABASE [Blog]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'Blog', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\Blog.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'Blog_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\Blog_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [Blog] SET COMPATIBILITY_LEVEL = 160
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [Blog].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [Blog] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [Blog] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [Blog] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [Blog] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [Blog] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [Blog] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [Blog] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [Blog] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [Blog] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [Blog] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [Blog] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [Blog] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [Blog] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [Blog] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [Blog] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [Blog] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [Blog] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [Blog] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [Blog] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [Blog] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [Blog] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [Blog] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [Blog] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [Blog] SET  MULTI_USER 
+GO
+ALTER DATABASE [Blog] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [Blog] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [Blog] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [Blog] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [Blog] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [Blog] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [Blog] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [Blog] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [Blog]
+GO
+/****** Object:  Table [dbo].[CommentRating]    Script Date: 03.08.2025 22:44:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CommentRating](
+	[IdComment] [int] NOT NULL,
+	[IdUser] [int] NOT NULL,
+	[Mark] [int] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Comments]    Script Date: 03.08.2025 22:44:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Comments](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[IdPost] [int] NOT NULL,
+	[IdUser] [int] NOT NULL,
+	[Msg] [nvarchar](max) NOT NULL,
+	[DateComment] [datetime2](7) NOT NULL,
+	[Rating] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PostRating]    Script Date: 03.08.2025 22:44:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PostRating](
+	[IdPost] [int] NOT NULL,
+	[IdUser] [int] NOT NULL,
+	[Mark] [int] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Posts]    Script Date: 03.08.2025 22:44:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Posts](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[IdUser] [int] NOT NULL,
+	[Msg] [nvarchar](max) NOT NULL,
+	[DatePost] [datetime2](7) NOT NULL,
+	[Rating] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 03.08.2025 22:44:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[LoginName] [nvarchar](50) NOT NULL,
+	[Pswd] [nvarchar](200) NOT NULL,
+	[Rating] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[Comments] ON 
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (1, 1, 3, N'Message_3_1_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (2, 2, 3, N'Message_3_2_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (3, 1, 2, N'Message_2_1_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (4, 2, 2, N'Message_2_2_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (5, 1, 1, N'Message_1_1_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (6, 3, 1, N'Message_1_3_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (7, 1, 3, N'Message_3_1_2', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (8, 3, 2, N'Message_2_3_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+INSERT [dbo].[Comments] ([Id], [IdPost], [IdUser], [Msg], [DateComment], [Rating]) VALUES (9, 2, 1, N'Message_2_2_1', CAST(N'2025-08-03T22:41:58.6666219' AS DateTime2), 0)
+GO
+SET IDENTITY_INSERT [dbo].[Comments] OFF
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (1, 3, 4)
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (2, 3, 5)
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (3, 3, 1)
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (4, 3, 4)
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (1, 2, 5)
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (2, 2, 4)
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (3, 2, 3)
+GO
+INSERT [dbo].[PostRating] ([IdPost], [IdUser], [Mark]) VALUES (4, 2, 4)
+GO
+SET IDENTITY_INSERT [dbo].[Posts] ON 
+GO
+INSERT [dbo].[Posts] ([Id], [IdUser], [Msg], [DatePost], [Rating]) VALUES (1, 1, N'Post_1_1', CAST(N'2025-08-03T22:41:58.6586458' AS DateTime2), 4.5)
+GO
+INSERT [dbo].[Posts] ([Id], [IdUser], [Msg], [DatePost], [Rating]) VALUES (2, 1, N'Post_1_2', CAST(N'2025-08-03T22:41:58.6586458' AS DateTime2), 4.5)
+GO
+INSERT [dbo].[Posts] ([Id], [IdUser], [Msg], [DatePost], [Rating]) VALUES (3, 2, N'Post_2_1', CAST(N'2025-08-03T22:41:58.6586458' AS DateTime2), 2)
+GO
+INSERT [dbo].[Posts] ([Id], [IdUser], [Msg], [DatePost], [Rating]) VALUES (4, 2, N'Post_2_2', CAST(N'2025-08-03T22:41:58.6586458' AS DateTime2), 4)
+GO
+SET IDENTITY_INSERT [dbo].[Posts] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON 
+GO
+INSERT [dbo].[Users] ([Id], [LoginName], [Pswd], [Rating]) VALUES (1, N'User1', N'Pswd1', 4.5)
+GO
+INSERT [dbo].[Users] ([Id], [LoginName], [Pswd], [Rating]) VALUES (2, N'User2', N'Pswd2', 3)
+GO
+INSERT [dbo].[Users] ([Id], [LoginName], [Pswd], [Rating]) VALUES (3, N'User3', N'Pswd3', 0)
+GO
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+/****** Object:  Index [UQ_CommentRating]    Script Date: 03.08.2025 22:44:23 ******/
+ALTER TABLE [dbo].[CommentRating] ADD  CONSTRAINT [UQ_CommentRating] UNIQUE NONCLUSTERED 
+(
+	[IdComment] ASC,
+	[IdUser] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [UQ_PostRating]    Script Date: 03.08.2025 22:44:23 ******/
+ALTER TABLE [dbo].[PostRating] ADD  CONSTRAINT [UQ_PostRating] UNIQUE NONCLUSTERED 
+(
+	[IdPost] ASC,
+	[IdUser] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ__Users__DB8464FFFB2955CF]    Script Date: 03.08.2025 22:44:23 ******/
+ALTER TABLE [dbo].[Users] ADD UNIQUE NONCLUSTERED 
+(
+	[LoginName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Comments] ADD  DEFAULT (sysdatetime()) FOR [DateComment]
+GO
+ALTER TABLE [dbo].[Comments] ADD  DEFAULT ((0)) FOR [Rating]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT (sysdatetime()) FOR [DatePost]
+GO
+ALTER TABLE [dbo].[Posts] ADD  DEFAULT ((0)) FOR [Rating]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [Rating]
+GO
+ALTER TABLE [dbo].[CommentRating]  WITH CHECK ADD FOREIGN KEY([IdComment])
+REFERENCES [dbo].[Comments] ([Id])
+GO
+ALTER TABLE [dbo].[CommentRating]  WITH CHECK ADD FOREIGN KEY([IdUser])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Comments]  WITH CHECK ADD FOREIGN KEY([IdPost])
+REFERENCES [dbo].[Posts] ([Id])
+GO
+ALTER TABLE [dbo].[Comments]  WITH CHECK ADD FOREIGN KEY([IdUser])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[PostRating]  WITH CHECK ADD FOREIGN KEY([IdPost])
+REFERENCES [dbo].[Posts] ([Id])
+GO
+ALTER TABLE [dbo].[PostRating]  WITH CHECK ADD FOREIGN KEY([IdUser])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Posts]  WITH CHECK ADD FOREIGN KEY([IdUser])
+REFERENCES [dbo].[Users] ([Id])
+GO
+USE [master]
+GO
+ALTER DATABASE [Blog] SET  READ_WRITE 
+GO
